@@ -1,0 +1,35 @@
+% Edit these two lines to change the running header.
+\newcommand{\docauthor}{Ismaeel Akram}
+\newcommand{\docsite}{ismaeel.dev}
+
+% Running header: name left, site right, thin rule; page number in footer
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyhead[L]{\small\bfseries\docauthor}%
+  \fancyhead[R]{\small\href{https://\docsite}{\docsite}}%
+  \fancyfoot[C]{\footnotesize\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+}
+\pagestyle{plain}
+\setlength{\headheight}{14pt}
+
+% Headings (default LaTeX fonts)
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries}{\thesection}{0.6em}{}[{\vspace{2pt}\titlerule}]
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.7em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.4em}
+
+% Title block (only shown when the file has a `title:` in front matter)
+\makeatletter
+\renewcommand{\maketitle}{%
+  {\bfseries\huge\@title\par}%
+  \vspace{4pt}{\@date\par}%
+  \vspace{6pt}{\hrule height 1.2pt}\vspace{14pt}}
+\makeatother
+
+% Blockquotes: italic, indented (BasicTeX lacks framed/tcolorbox)
+\renewenvironment{quote}{\list{}{\leftmargin=1.5em\rightmargin=1.5em}\item\relax\itshape}{\endlist}
+

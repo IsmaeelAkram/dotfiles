@@ -1,0 +1,6 @@
+# Pandoc defaults for <leader>cP (markdown -> PDF). ${.} = this file's directory.
+pdf-engine: xelatex
+include-in-header: ${.}/pdf-header.tex
+variables:
+  geometry: [top=0.9in, bottom=0.85in, left=0.9in, right=0.9in, headsep=0.3in]
+  fontsize: 11pt
